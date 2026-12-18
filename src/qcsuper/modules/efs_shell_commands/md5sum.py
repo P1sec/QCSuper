@@ -52,7 +52,7 @@ class Md5sumCommand(BaseEfsShellCommand):
             pack(
                 '<BHH',
                 subsys_code,  # Command subsystem number
-                EFS2_DIAG_MKDIR,
+                EFS2_DIAG_MD5SUM,
                 sequence_number,
             )
             + args.path.encode('latin1')
@@ -69,6 +69,8 @@ class Md5sumCommand(BaseEfsShellCommand):
             )
             return
 
+        if payload[:5] != pack("<BHH", subsys_code, EFS2_DIAG_MD5SUM, sequence_number) or len(payload) < 9:
+            raise ValueError("Unexpected MD5 reply: " + payload.hex())
         md5sum_spec = '<BHHi'
 
         (cmd_subsystem_id, subcommand_code, sequence_number, errno) = unpack(
@@ -84,4 +86,7 @@ class Md5sumCommand(BaseEfsShellCommand):
             )
             return
 
+        if len(text_hash) != 32:
+            raise ValueError("Invalid MD5 length")
         print(text_hash)
+        return text_hash
