@@ -33,6 +33,7 @@ ALL_COMMAND_CLASSES = [
     LsCommand,
     GetCommand,
     PutCommand,
+    Md5sumCommand,
     RmCommand,
     ChmodCommand,
     MkdirCommand,
@@ -41,7 +42,6 @@ ALL_COMMAND_CLASSES = [
     DeviceInfoCommand,
     StatCommand,
 ]
-# "Md5sumCommand" is currently not used, it returns an invalid packet on my device
 
 
 class EfsShell:
